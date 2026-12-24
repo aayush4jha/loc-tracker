@@ -106,7 +106,16 @@ See [`docs/SETUP.md`](docs/SETUP.md) for the complete setup, including Mapbox to
 
 ## Status
 
-Phase 1 of 10 — foundation and architecture.
+All eight build phases shipped. See `docs/DEPLOYMENT.md` for the production runbook.
+
+- Phase 1 — Architecture, security, API, offline, setup docs ✓
+- Phase 2 — Next.js 15 web, Tailwind, shadcn, landing page ✓
+- Phase 3 — PostgreSQL + PostGIS schema, RLS, triggers, realtime ✓
+- Phase 4 — Auth + phone OTP + rate-limited API routes ✓
+- Phase 5 — Sharing lifecycle, location ingest, realtime hooks ✓
+- Phase 6 — Dashboard shell, live Mapbox map, people/history/privacy/settings ✓
+- Phase 7 — Geofencing + emergency SOS ✓
+- Phase 8 — Mobile Expo app with background location + offline buffer, CI, deployment docs ✓
 
 ## License
 
