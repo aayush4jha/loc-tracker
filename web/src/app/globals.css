@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 4%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 4%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 4%;
+    --primary: 240 10% 4%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 5% 96%;
+    --secondary-foreground: 240 6% 10%;
+    --muted: 240 5% 96%;
+    --muted-foreground: 240 4% 46%;
+    --accent: 240 5% 96%;
+    --accent-foreground: 240 6% 10%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 6% 90%;
+    --input: 240 6% 90%;
+    --ring: 240 5% 65%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 240 10% 4%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 6%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 10% 4%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 240 6% 10%;
+    --secondary: 240 4% 12%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 4% 12%;
+    --muted-foreground: 240 5% 65%;
+    --accent: 240 4% 14%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 63% 40%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 4% 16%;
+    --input: 240 4% 16%;
+    --ring: 240 5% 45%;
+  }
+
+  * { @apply border-border; }
+  html, body { @apply bg-background text-foreground antialiased; }
+  body {
+    font-feature-settings: "cv11", "ss01", "ss03";
+    text-rendering: optimizeLegibility;
+  }
+}
+
+/* ─── Premium ambient background ───────────────────────── */
+.ambient-bg {
+  background:
+    radial-gradient(1200px 600px at 10% 0%, hsl(240 10% 18% / .35), transparent 60%),
+    radial-gradient(1000px 500px at 95% 10%, hsl(200 80% 50% / .12), transparent 60%),
+    radial-gradient(800px 400px at 50% 100%, hsl(290 80% 60% / .08), transparent 60%),
+    hsl(var(--background));
+}
+
+.grid-overlay {
+  background-image:
+    linear-gradient(to right, hsl(var(--border) / .35) 1px, transparent 1px),
+    linear-gradient(to bottom, hsl(var(--border) / .35) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+
+/* ─── Mapbox base tweaks ───────────────────────────────── */
+.mapboxgl-ctrl-logo, .mapboxgl-ctrl-attrib { opacity: .4; }
+.mapboxgl-popup-content {
+  @apply bg-popover text-popover-foreground border border-border rounded-lg shadow-xl;
+}
+
+/* ─── Scrollbar refinement ─────────────────────────────── */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { @apply bg-border rounded-full; }
+::-webkit-scrollbar-thumb:hover { @apply bg-muted-foreground/40; }
+
+/* ─── Shimmer skeleton ─────────────────────────────────── */
+.skeleton {
+  @apply relative overflow-hidden bg-muted rounded-md;
+}
+.skeleton::after {
+  content: '';
+  @apply absolute inset-0 -translate-x-full animate-shimmer;
+  background: linear-gradient(90deg, transparent, hsl(var(--background) / .25), transparent);
+}
